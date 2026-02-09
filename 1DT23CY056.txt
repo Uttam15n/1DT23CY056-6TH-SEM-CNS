@@ -1,0 +1,24 @@
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("The Caesar cipher is a classic example of ancient cryptography that involves shifting each letter of a plaintext message by a certain number of letters.");
+		System.out.println("Enter the value of n");
+		int n=sc.nextInt();
+		System.out.println("Enter the plaintext");
+		String plain=sc.next();
+		StringBuilder cipher=new StringBuilder();
+		for(int i=0;i<plain.length();i++){
+		    cipher.append((char)(((plain.charAt(i)-'a'+3)%26)+'a'));
+		    
+		}
+		System.out.println("User Entered plaintext : "+plain);
+		System.out.println("Encrypted text is : "+cipher.toString());
+		StringBuilder decrypt=new StringBuilder();
+		for(int i=0;i<cipher.length();i++){
+		    decrypt.append((char)((cipher.charAt(i)-'a'-n)%26+'a'));
+		}
+		System.out.println("Decrypted text is : "+decrypt.toString());
+	}
+}
